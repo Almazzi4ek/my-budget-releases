@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заява про конфіденційність — Мій Бюджет</title>
+<meta name="description" content="Як застосунок «Мій Бюджет» обробляє ваші дані.">
+<style>
+:root {
+  --text: #1b1b1b;
+  --muted: #505050;
+  --line: #e1e1e1;
+  --bg: #ffffff;
+  --soft: #f5f5f5;
+  --brand: #5b2fd6;
+  --link: #0067b8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Шапка */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 54px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 18px; }
+.brand:hover { text-decoration: none; }
+.logo { width: 26px; height: 26px; border-radius: 6px; background: #111; display: grid; place-items: center; }
+.logo svg { width: 16px; height: 16px; }
+.sep { width: 1px; height: 22px; background: var(--line); }
+.nav { display: flex; gap: 20px; font-size: 14px; }
+.nav a { color: var(--text); }
+.nav a[aria-current="page"] { border-bottom: 2px solid var(--text); padding-bottom: 14px; margin-bottom: -16px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* Хлібні крихти й заголовок */
+.crumbs { font-size: 13px; color: var(--muted); padding: 20px 0 0; }
+.crumbs a { color: var(--muted); }
+.hero { padding: 24px 0 32px; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: 40px; font-weight: 600; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+.hero p { margin: 0; color: var(--muted); max-width: 760px; }
+.updated { font-size: 14px; color: var(--muted); margin-top: 16px !important; }
+
+/* Текст із змістом збоку */
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding: 40px 0 64px; }
+.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+.toc h2 { font-size: 14px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.toc li a { display: block; padding: 6px 0 6px 14px; color: var(--text); }
+.toc li a:hover { color: var(--link); }
+
+.doc { max-width: 760px; }
+.doc section { padding-bottom: 8px; scroll-margin-top: 16px; }
+.doc h2 { font-size: 26px; font-weight: 600; margin: 40px 0 12px; line-height: 1.3; }
+.doc section:first-child h2 { margin-top: 0; }
+.doc h3 { font-size: 18px; font-weight: 600; margin: 24px 0 8px; }
+.doc ul { padding-left: 22px; }
+.doc li { margin: 6px 0; }
+.doc code { font-family: Consolas, "Courier New", monospace; font-size: 14px; background: var(--soft); padding: 1px 5px; border-radius: 3px; }
+
+.note { background: var(--soft); border-left: 3px solid var(--brand); padding: 14px 18px; margin: 16px 0; }
+.note p { margin: 0; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; background: var(--soft); }
+
+/* Головна */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 40px 0; }
+.card { border: 1px solid var(--line); padding: 24px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.btn { display: inline-block; background: var(--link); color: #fff; padding: 10px 22px; font-weight: 600; margin-top: 24px; }
+.btn:hover { background: #005da6; text-decoration: none; }
+.btn.secondary { background: transparent; color: var(--link); border: 1px solid var(--link); margin-left: 12px; }
+.btn.secondary:hover { background: #f0f6fc; }
+.links { border-top: 1px solid var(--line); padding: 32px 0 56px; }
+.links h2 { font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+
+/* Підвал */
+.foot { background: var(--soft); font-size: 13px; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding-top: 20px; padding-bottom: 20px; }
+.foot a { color: var(--muted); }
+.foot .lang { display: flex; align-items: center; gap: 6px; margin-right: auto; }
+.foot .lang svg { width: 16px; height: 16px; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+  .toc { position: static; }
+  .cards { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 30px; }
+  .nav { display: none; }
+  .sep { display: none; }
+  .wrap { padding: 0 16px; }
+  .btn.secondary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 7l12-4v4"/><circle cx="16.5" cy="14" r="1.2" fill="#fff" stroke="none"/></svg></span>Мій Бюджет</a>
+    <span class="sep"></span>
+    <nav class="nav">
+      <a href="index.html">Огляд</a>
+      <a href="privacy.html" aria-current="page">Конфіденційність</a>
+      <a href="https://github.com/Almazzi4ek/my-budget-releases/releases">Версії</a>
+      <a href="https://github.com/Almazzi4ek/my-budget-releases/issues">Підтримка</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Мій Бюджет</a> › Заява про конфіденційність</div>
+  <div class="hero">
+    <h1>Заява про конфіденційність</h1>
+    <p>Ця заява пояснює, які дані обробляє застосунок «Мій Бюджет» для Android, з якою метою, де вони зберігаються
+       і як ви можете ними керувати.</p>
+    <p class="updated">Останнє оновлення: 28 листопада 2026 р. · <a href="privacy-en.html">English version</a></p>
+  </div>
+
+  <div class="layout">
+    <aside class="toc">
+      <h2>У цій заяві</h2>
+      <ol>
+        <li><a href="#intro">Загальні положення</a></li>
+        <li><a href="#data">Які дані ми обробляємо</a></li>
+        <li><a href="#use">Як використовуються дані</a></li>
+        <li><a href="#drive">Резервна копія на Google Диску</a></li>
+        <li><a href="#google">Використання даних Google</a></li>
+        <li><a href="#sharing">Передача даних</a></li>
+        <li><a href="#network">Мережеві з'єднання</a></li>
+        <li><a href="#security">Захист даних</a></li>
+        <li><a href="#retention">Зберігання й видалення</a></li>
+        <li><a href="#choices">Ваш вибір і керування</a></li>
+        <li><a href="#children">Діти</a></li>
+        <li><a href="#changes">Зміни цієї заяви</a></li>
+        <li><a href="#contact">Зв'язок із нами</a></li>
+      </ol>
+    </aside>
+
+    <article class="doc">
+      <section id="intro">
+        <h2>Загальні положення</h2>
+        <p>«Мій Бюджет» — застосунок для обліку особистих фінансів, створений незалежним розробником
+           (далі — «ми»). Застосунок працює на вашому пристрої і не має власних серверів: ми не збираємо,
+           не отримуємо й не зберігаємо ваші дані.</p>
+        <div class="note"><p><b>Коротко:</b> усі ваші фінансові дані зберігаються лише на вашому телефоні.
+           Якщо ви самі ввімкнете резервну копію, вона зберігається на вашому власному Google Диску,
+           і доступ до неї має лише застосунок.</p></div>
+      </section>
+
+      <section id="data">
+        <h2>Які дані ми обробляємо</h2>
+        <p>Застосунок обробляє лише ті дані, які потрібні для його роботи:</p>
+        <table>
+          <tr><th>Дані</th><th>Джерело</th></tr>
+          <tr><td>Фінансові операції: сума, дата, опис, категорія, залишок</td>
+              <td>Сповіщення банківських застосунків (за наданим вами доступом до сповіщень), виписки, які ви імпортуєте,
+                  Monobank API (за вашим токеном), ручне введення</td></tr>
+          <tr><td>Картки й рахунки: назва, банк, останні 4 цифри номера, залишок</td><td>Ті самі джерела</td></tr>
+          <tr><td>Категорії, правила, бюджети, регулярні виплати</td><td>Ваші налаштування</td></tr>
+          <tr><td>Налаштування застосунку: тема, стиль, мова, PIN-код</td><td>Ваші налаштування</td></tr>
+          <tr><td>Токен Monobank</td><td>Вводите ви, якщо підключаєте Monobank</td></tr>
+        </table>
+        <p>Застосунок не збирає повні номери карток, CVV, паролі від банків, контакти, геолокацію, рекламні
+           ідентифікатори й не веде аналітики використання.</p>
+      </section>
+
+      <section id="use">
+        <h2>Як використовуються дані</h2>
+        <ul>
+          <li>Облік витрат і надходжень, категоризація, статистика й графіки.</li>
+          <li>Розрахунок суми до наступної виплати та денного ліміту.</li>
+          <li>Нагадування про бюджети, віджети на головному екрані.</li>
+          <li>Резервна копія й синхронізація між вашими пристроями — лише якщо ви її ввімкнете.</li>
+        </ul>
+        <p>Дані не використовуються для реклами, профілювання, продажу чи навчання моделей штучного інтелекту.</p>
+      </section>
+
+      <section id="drive">
+        <h2>Резервна копія на Google Диску</h2>
+        <p>Функція «Копія на Google Диск» вимкнена за замовчуванням. Якщо ви її ввімкнете:</p>
+        <ul>
+          <li>Застосунок запитує дозвіл <code>https://www.googleapis.com/auth/drive.appdata</code>. Він дає доступ лише
+              до прихованої папки цього застосунку на вашому Диску. Інші файли Диска застосунок не бачить,
+              не читає й не змінює.</li>
+          <li>У цій папці зберігається один файл — копія бази застосунку (операції, картки, категорії, бюджети)
+              і частина налаштувань (тема, стиль, регулярні виплати).</li>
+          <li>PIN-код, токен Monobank і мова інтерфейсу в копію не потрапляють.</li>
+          <li>Копія використовується лише для відновлення ваших даних і їх синхронізації між вашими пристроями,
+              на яких ви ввійшли в той самий обліковий запис Google.</li>
+          <li>Копія оновлюється автоматично раз на добу та на ваш запит.</li>
+        </ul>
+      </section>
+
+      <section id="google">
+        <h2>Використання даних Google</h2>
+        <p>Використання й передача застосунком інформації, отриманої з API Google, відповідає
+           <a href="https://developers.google.com/terms/api-services-user-data-policy">Політиці щодо даних користувачів
+           сервісів Google API</a>, зокрема вимогам щодо обмеженого використання (Limited Use). Зокрема:</p>
+        <ul>
+          <li>дані з Google Диска використовуються лише для резервного копіювання й синхронізації, видимих вам у застосунку;</li>
+          <li>вони не передаються третім особам, не використовуються для реклами й не читаються людьми;</li>
+          <li>вони обробляються лише на вашому пристрої й не передаються на будь-які сервери розробника.</li>
+        </ul>
+      </section>
+
+      <section id="sharing">
+        <h2>Передача даних</h2>
+        <p>Ми не продаємо, не здаємо в оренду й не передаємо ваші дані третім особам. Дані залишають ваш пристрій лише
+           в межах функцій, які ви ввімкнули самі (резервна копія на ваш Google Диск, запити до Monobank API від
+           вашого імені), або коли ви самі експортуєте файл.</p>
+      </section>
+
+      <section id="network">
+        <h2>Мережеві з'єднання</h2>
+        <p>Застосунок встановлює з'єднання лише з такими сервісами (усі — через захищений протокол HTTPS):</p>
+        <table>
+          <tr><th>Сервіс</th><th>Мета</th></tr>
+          <tr><td>Google Диск (googleapis.com)</td><td>Резервна копія, якщо ввімкнена</td></tr>
+          <tr><td>Monobank API (api.monobank.ua)</td><td>Операції й залишки, якщо ви підключили Monobank; курси валют</td></tr>
+          <tr><td>GitHub (api.github.com)</td><td>Перевірка й завантаження оновлень застосунку</td></tr>
+        </table>
+      </section>
+
+      <section id="security">
+        <h2>Захист даних</h2>
+        <ul>
+          <li>Дані зберігаються в приватному сховищі застосунку, недоступному іншим застосункам.</li>
+          <li>Токен Monobank зберігається в зашифрованому вигляді.</li>
+          <li>Вхід у застосунок можна захистити PIN-кодом і відбитком пальця.</li>
+          <li>Обмін даними з усіма сервісами відбувається лише через HTTPS.</li>
+        </ul>
+      </section>
+
+      <section id="retention">
+        <h2>Зберігання й видалення</h2>
+        <ul>
+          <li>Дані на телефоні зберігаються, доки ви їх не видалите або не видалите застосунок.</li>
+          <li>Копія на Google Диску зберігається, доки ви її не видалите. Щоб видалити її: Google Диск (веб-версія) →
+              Налаштування → Керування застосунками → «Мій Бюджет» → Параметри → «Видалити приховані дані застосунку».</li>
+        </ul>
+      </section>
+
+      <section id="choices">
+        <h2>Ваш вибір і керування</h2>
+        <ul>
+          <li>Вимкнути копію: застосунок → Налаштування → Дані → Копія на Google Диск → Вимкнути.</li>
+          <li>Відкликати доступ застосунку до облікового запису Google:
+              <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+          <li>Вимкнути доступ до сповіщень: налаштування Android → Застосунки → Спеціальний доступ → Доступ до сповіщень.</li>
+          <li>Експортувати свої дані у файл: застосунок → Налаштування → Дані.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>Діти</h2>
+        <p>Застосунок не призначений для дітей віком до 13 років, і ми свідомо не обробляємо їхні дані.</p>
+      </section>
+
+      <section id="changes">
+        <h2>Зміни цієї заяви</h2>
+        <p>Ми можемо оновлювати цю заяву. Дата останнього оновлення вказана на початку сторінки. Про суттєві зміни
+           буде повідомлено в описі нової версії застосунку.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Зв'язок із нами</h2>
+        <p>Питання щодо конфіденційності надсилайте через
+           <a href="https://github.com/Almazzi4ek/my-budget-releases/issues">сторінку підтримки на GitHub</a>.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="lang"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Українська · <a href="privacy-en.html">English</a></span>
+    <a href="privacy.html">Конфіденційність</a>
+    <a href="https://github.com/Almazzi4ek/my-budget-releases/issues">Підтримка</a>
+    <span>© 2026 Мій Бюджет</span>
+  </div>
+</footer>
+</body>
+</html>
